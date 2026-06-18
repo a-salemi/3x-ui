@@ -16,6 +16,14 @@
     background: var(--dark-color-surface-700, #111929);
     border-color: var(--dark-color-stroke, #2c3950);
   }
+
+  /* ElectroNetwork Custom CSS: Hide Only Xray Menu from Sidebar */
+  a[href$="xray"] { 
+    display: none !important; 
+  }
+  li.ant-menu-item:has(a[href$="xray"]) { 
+    display: none !important; 
+  }
 </style>
 <a-layout id="app" v-cloak :class="themeSwitcher.currentTheme + ' index-page'">
   <a-sidebar></a-sidebar>
@@ -41,7 +49,8 @@
                         <a-col :span="12" class="text-center">
                           <a-progress type="dashboard" status="normal" :stroke-color="status.cpu.color"
                             :percent="status.cpu.percent"></a-progress>
-                          <div>
+                          <!-- ElectroNetwork: Hidden CPU Details -->
+                          <div style="display: none;">
                             <b>{{ i18n "pages.index.cpu" }}:</b> [[ CPUFormatter.cpuCoreFormat(status.cpuCores) ]]
                             <a-tooltip>
                               <a-icon type="area-chart"></a-icon>
@@ -57,13 +66,21 @@
                               </a-button>
                             </a-tooltip>
                           </div>
+                          <!-- ElectroNetwork: Fake CPU Label for design -->
+                          <div style="margin-top: 10px; font-weight: bold; color: gray;">
+                            پردازنده (CPU)
+                          </div>
                         </a-col>
                         <a-col :span="12" class="text-center">
                           <a-progress type="dashboard" status="normal" :stroke-color="status.mem.color"
                             :percent="status.mem.percent"></a-progress>
-                          <div>
+                          <!-- ElectroNetwork: Hidden RAM Details -->
+                          <div style="display: none;">
                             <b>{{ i18n "pages.index.memory"}}:</b> [[ SizeFormatter.sizeFormat(status.mem.current) ]] /
                             [[ SizeFormatter.sizeFormat(status.mem.total) ]]
+                          </div>
+                          <div style="margin-top: 10px; font-weight: bold; color: gray;">
+                            حافظه موقت (RAM)
                           </div>
                         </a-col>
                       </a-row>
@@ -73,17 +90,25 @@
                         <a-col :span="12" class="text-center">
                           <a-progress type="dashboard" status="normal" :stroke-color="status.swap.color"
                             :percent="status.swap.percent"></a-progress>
-                          <div>
+                          <!-- ElectroNetwork: Hidden Swap Details -->
+                          <div style="display: none;">
                             <b>{{ i18n "pages.index.swap" }}:</b> [[ SizeFormatter.sizeFormat(status.swap.current) ]] /
                             [[ SizeFormatter.sizeFormat(status.swap.total) ]]
+                          </div>
+                          <div style="margin-top: 10px; font-weight: bold; color: gray;">
+                            حافظه مجازی (SWAP)
                           </div>
                         </a-col>
                         <a-col :span="12" class="text-center">
                           <a-progress type="dashboard" status="normal" :stroke-color="status.disk.color"
                             :percent="status.disk.percent"></a-progress>
-                          <div>
+                          <!-- ElectroNetwork: Hidden Disk Details -->
+                          <div style="display: none;">
                             <b>{{ i18n "pages.index.storage"}}:</b> [[ SizeFormatter.sizeFormat(status.disk.current) ]]
                             / [[ SizeFormatter.sizeFormat(status.disk.total) ]]
+                          </div>
+                          <div style="margin-top: 10px; font-weight: bold; color: gray;">
+                            فضای ذخیره‌سازی (Disk)
                           </div>
                         </a-col>
                       </a-row>
@@ -162,41 +187,33 @@
                       <a-icon type="control"></a-icon>
                       <span v-if="!isMobile">{{ i18n "pages.index.config" }}</span>
                     </a-space>
-                    <a-space direction="horizontal" @click="openBackup" class="jc-center">
+                    <!-- ElectroNetwork: Hidden Backup Button -->
+                    <a-space direction="horizontal" @click="openBackup" class="jc-center" style="display: none;">
                       <a-icon type="cloud-server"></a-icon>
                       <span v-if="!isMobile">{{ i18n "pages.index.backup" }}</span>
                     </a-space>
                   </template>
                 </a-card>
               </a-col>
+              
+              <!-- ElectroNetwork Branding Card -->
               <a-col :sm="24" :lg="12">
-                <a-card title='3X-UI' hoverable>
-                  <template v-if="panelUpdateModal.info.updateAvailable" #extra>
-                    <a-tooltip :overlay-class-name="themeSwitcher.currentTheme"
-                      :title='`{{ i18n "pages.index.updatePanel" }}: ${panelUpdateModal.info.latestVersion}`'>
-                      <a-tag color="orange" style="cursor:pointer;margin:0" @click="openPanelUpdate">
-                        <a-icon type="cloud-download"></a-icon>[[ panelUpdateModal.info.latestVersion ]]
-                        <span v-if="!isMobile">{{ i18n "pages.index.updatePanel" }}</span>
-                      </a-tag>
-                    </a-tooltip>
-                  </template>
-                  <a rel="noopener" href="https://github.com/MHSanaei/3x-ui/releases" target="_blank">
-                    <a-tag color="green">
-                      <span>v{{ .cur_ver }}</span>
+                <a-card title='ElectroNetwork' hoverable>
+                  <a rel="noopener" href="https://t.me/ElectroNetwork" target="_blank">
+                    <a-tag color="blue">
+                      <a-icon type="link"></a-icon>
+                      <span>@ElectroNetwork</span>
                     </a-tag>
                   </a>
-                  <a rel="noopener" href="https://t.me/XrayUI" target="_blank">
-                    <a-tag color="green">
-                      <span>@XrayUI</span>
-                    </a-tag>
-                  </a>
-                  <a rel="noopener" href="https://github.com/MHSanaei/3x-ui/wiki" target="_blank">
-                    <a-tag color="purple">
-                      <span>{{ i18n "pages.index.documentation" }}</span>
+                  <a rel="noopener" href="https://t.me/ElectroNetworkSupport" target="_blank">
+                    <a-tag color="blue">
+                      <a-icon type="customer-service"></a-icon>
+                      <span>پشتیبانی ElectroNetwork</span>
                     </a-tag>
                   </a>
                 </a-card>
               </a-col>
+
               <a-col :sm="24" :lg="12">
                 <a-card title='{{ i18n "pages.index.operationHours" }}' hoverable>
                   <a-tag :color="status.xray.color">Xray: [[ TimeFormatter.formatSecond(status.appStats.uptime)
@@ -204,6 +221,7 @@
                   <a-tag color="green">OS: [[ TimeFormatter.formatSecond(status.uptime) ]]</a-tag>
                 </a-card>
               </a-col>
+              
               <a-col :sm="24" :lg="12">
                 <a-card title='{{ i18n "pages.index.systemLoad" }}' hoverable>
                   <a-tag color="green">
@@ -216,6 +234,7 @@
                   </a-tag>
                 </a-card>
               </a-col>
+
               <a-col :sm="24" :lg="12">
                 <a-card title='{{ i18n "usage"}}' hoverable>
                   <a-tag color="green"> {{ i18n "pages.index.memory" }}: [[
@@ -223,6 +242,7 @@
                   <a-tag color="green"> {{ i18n "pages.index.threads" }}: [[ status.appStats.threads ]] </a-tag>
                 </a-card>
               </a-col>
+
               <a-col :sm="24" :lg="12">
                 <a-card title='{{ i18n "pages.index.overallSpeed" }}' hoverable>
                   <a-row :gutter="isMobile ? [8,8] : 0">
@@ -273,7 +293,9 @@
                   </a-row>
                 </a-card>
               </a-col>
-              <a-col :sm="24" :lg="12">
+
+              <!-- ElectroNetwork: Hide IP Addresses -->
+              <a-col :sm="24" :lg="12" style="display: none;">
                 <a-card title='{{ i18n "pages.index.ipAddresses" }}' hoverable>
                   <template #extra>
                     <a-tooltip :placement="isMobile ? 'topRight' : 'top'">
