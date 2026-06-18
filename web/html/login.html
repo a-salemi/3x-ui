@@ -51,8 +51,9 @@
               <a-col :style="{ width: '100%' }">
                 <h2 class="title headline zoom">
                   <span class="words-wrapper">
-                    <b class="is-visible">{{ i18n "pages.login.hello" }}</b>
-                    <b>{{ i18n "pages.login.title" }}</b>
+                    <!-- ElectroNetwork: Custom Animated Title -->
+                    <b class="is-visible">ElectroNetwork</b>
+                    <b>پنل نمایندگی</b>
                   </span>
                 </h2>
               </a-col>
@@ -89,6 +90,17 @@
                           </a-button>
                         </div>
                       </a-row>
+                      
+                      <!-- ElectroNetwork: Quick Support Links (Default Theme style) -->
+                      <a-row justify="center" class="centered" style="margin-top: 15px;">
+                        <a href="https://t.me/ElectroNetwork" target="_blank" style="margin: 0 10px; color: gray;">
+                          <a-icon type="send"></a-icon> @ElectroNetwork
+                        </a>
+                        <a href="https://t.me/ElectroNetworkSupport" target="_blank" style="margin: 0 10px; color: gray;">
+                          <a-icon type="customer-service"></a-icon> پشتیبانی
+                        </a>
+                      </a-row>
+
                     </a-form-item>
                   </a-space>
                 </a-form>
